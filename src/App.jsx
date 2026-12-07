@@ -1340,49 +1340,6 @@ export default function App() {
         </motion.section>
       </main>
 
-      {/* FLOATING MAGNETIC BOTTOM DOCK */}
-      <div className="fixed bottom-5 inset-x-0 flex justify-center z-40 pointer-events-none">
-        <motion.div
-          onMouseMove={(e) => dockMouseX.set(e.pageX)}
-          onMouseLeave={() => dockMouseX.set(Infinity)}
-          className="pointer-events-auto flex items-end gap-3 px-4 py-2.5 rounded-3xl bg-slate-950/80 border border-white/15 backdrop-blur-2xl shadow-[0_10px_40px_rgba(0,0,0,0.65)]"
-        >
-          <DockIcon mouseX={dockMouseX} label="Top" href="#top">
-            <Home className="w-5 h-5" />
-          </DockIcon>
-          <DockIcon mouseX={dockMouseX} label="Skills Matrix" href="#stack">
-            <Cpu className="w-5 h-5" />
-          </DockIcon>
-          <DockIcon mouseX={dockMouseX} label="Live Sandbox" href="#sandbox">
-            <Terminal className="w-5 h-5" />
-          </DockIcon>
-          <DockIcon mouseX={dockMouseX} label="3D Projects" href="#projects">
-            <Code2 className="w-5 h-5" />
-          </DockIcon>
-          <DockIcon
-            mouseX={dockMouseX}
-            label="SentraShield 32s Reel"
-            onClick={() => setVideoOpen(true)}
-          >
-            <Play className="w-5 h-5 text-cyan-400" />
-          </DockIcon>
-          <DockIcon
-            mouseX={dockMouseX}
-            label="GitHub"
-            href={`https://github.com/${GITHUB_USERNAME}`}
-          >
-            <Github className="w-5 h-5" />
-          </DockIcon>
-          <DockIcon
-            mouseX={dockMouseX}
-            label="Command Menu (Ctrl+K)"
-            onClick={() => setCmdOpen(true)}
-          >
-            <Command className="w-5 h-5 text-cyan-400" />
-          </DockIcon>
-        </motion.div>
-      </div>
-
       {/* CTRL+K COMMAND PALETTE MODAL */}
       <AnimatePresence>
         {cmdOpen && (
